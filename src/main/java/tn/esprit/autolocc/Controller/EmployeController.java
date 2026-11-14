@@ -46,4 +46,15 @@ public class EmployeController {
     public void supprimer(@PathVariable Long id) {
         employeService.supprimerEmployeById(id);
     }
+
+    // Scénario 1 : mutation d'un employé (désaffecter puis affecter)
+    @PutMapping("/{idEmploye}/desaffecter")
+    public Employe desaffecter(@PathVariable Long idEmploye) {
+        return employeService.desaffecterEmploye(idEmploye);
+    }
+
+    @PutMapping("/{idEmploye}/affecter/{idAgence}")
+    public Employe affecter(@PathVariable Long idEmploye, @PathVariable Long idAgence) {
+        return employeService.affecterEmploye(idEmploye, idAgence);
+    }
 }

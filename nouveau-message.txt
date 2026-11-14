@@ -1,0 +1,1 @@
+Implement AutoLoc persistence and REST layers

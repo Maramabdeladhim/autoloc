@@ -1,5 +1,6 @@
 package tn.esprit.autolocc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -36,11 +37,13 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence")
+    @JsonIgnoreProperties("agence")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Employe> employes = new ArrayList<>();
 
     @OneToMany(mappedBy = "agence")
+    @JsonIgnoreProperties("agence")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Vehicule> vehicules = new ArrayList<>();

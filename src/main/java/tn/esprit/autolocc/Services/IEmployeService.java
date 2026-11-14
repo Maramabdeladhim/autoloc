@@ -14,4 +14,9 @@ public interface IEmployeService {
     Employe consulterEmployeById(Long idEmploye);
 
     void supprimerEmployeById(Long idEmploye);
+
+    // Scénario 1 : mutation d'un employé
+    Employe desaffecterEmploye(Long idEmploye);
+
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }
